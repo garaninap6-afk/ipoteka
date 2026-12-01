@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Ипотечный калькулятор</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; display: flex; justify-content: center; padding-top: 30px; }
+        .container { background: white; padding: 20px 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); width: 400px; }
+        h2 { text-align: center; color: #333; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input { width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; margin-top: 15px; background-color: #007bff; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+        .result { margin-top: 20px; padding: 15px; background-color: #e9ecef; border-radius: 4px; }
+        .error { color: red; margin-top: 15px; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Ипотечный калькулятор</h2>
+        <form method="POST">
+            <label>Стоимость недвижимости (руб.):</label>
+            <input type="number" step="0.01" name="amount" required>
+
+            <label>Первоначальный взнос (руб.):</label>
+            <input type="number" step="0.01" name="down_payment" value="0" required>
+
+            <label>Процентная ставка (% годовых):</label>
+            <input type="number" step="0.1" name="rate" required>
+
+            <label>Срок кредита (в годах):</label>
+            <input type="number" step="1" name="years" required>
+
+            <button type="submit">Рассчитать</button>
+        </form>
+
+        {% if result %}
+        <div class="result">
+            <p><strong>Сумма кредита:</strong> {{ result.loan_body }} руб.</p>
+            <p><strong>Ежемесячный платеж:</strong> {{ result.monthly_payment }} руб.</p>
+            <p><strong>Общая сумма выплат:</strong> {{ result.total_payment }} руб.</p>
+            <p><strong>Переплата по процентам:</strong> {{ result.total_interest }} руб.</p>
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
